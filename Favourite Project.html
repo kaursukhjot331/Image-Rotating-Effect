@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Rotation Image Animation</title>
+   <style>
+    body {
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        perspective: 1000px; /* Adds 3D depth */
+    }
+
+    .cube {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        transform-style: preserve-3d;
+        animation: rotateCube 8s infinite linear;
+    }
+
+    .cube div {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Front */
+    .front {
+        transform: rotateY(0deg) translateZ(150px);
+        background-image: url('Mahadev ji.jpg');
+    }
+
+    /* Right */
+    .right {
+        transform: rotateY(90deg) translateZ(150px);
+        background-image: url('Mahadev ji.jpg');
+    }
+
+    /* Back */
+    .back {
+        transform: rotateY(180deg) translateZ(150px);
+        background-image: url('Mahadev ji.jpg');
+    }
+
+    /* Left */
+    .left {
+        transform: rotateY(-90deg) translateZ(150px);
+        background-image: url('Mahadev ji.jpg');
+    }
+
+    @keyframes rotateCube {
+        0%   { transform: rotateY(0deg); }
+        100% { transform: rotateY(360deg); }
+    }
+</style>
+</head>
+<body>
+    
+   <div class="cube">
+    <div class="front"></div>
+    <div class="right"></div>
+    <div class="back"></div>
+    <div class="left"></div>
+
+   </div>
+</body>
+</html>
